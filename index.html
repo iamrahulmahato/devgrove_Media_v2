@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devgrove.Media – Portfolio</title>
+    <!-- Use Google Fonts for clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * Base styling
+         *
+         * Inspired by a Behance case study, this design uses a dark
+         * backdrop overlaid with a fine red grid. Bold headlines,
+         * subtle gradients and generous spacing create a cinematic
+         * presentation of Devgrove.Media’s portfolio.
+         */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #EFEFEF;
+            background-color: #060212;
+            /* faint grid pattern */
+            background-image:
+                repeating-linear-gradient(0deg, rgba(255, 0, 0, 0.05) 0, rgba(255, 0, 0, 0.05) 1px, transparent 1px, transparent 80px),
+                repeating-linear-gradient(90deg, rgba(255, 0, 0, 0.05) 0, rgba(255, 0, 0, 0.05) 1px, transparent 1px, transparent 80px);
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        h2 {
+            font-size: 2.25rem;
+            margin-bottom: 10px;
+        }
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        p {
+            margin-bottom: 20px;
+            color: #CFC9E2;
+            font-size: 1rem;
+            max-width: 640px;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+        /* Hero / portfolio showcase */
+        .hero {
+            position: relative;
+            background-image: url('assets/hero1.png');
+            background-size: cover;
+            background-position: center;
+            padding: 160px 0 120px;
+        }
+        /* dark overlay on hero for better text legibility */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(6,2,18,0.85) 0%, rgba(6,2,18,0.95) 70%);
+        }
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .hero-inner h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+            /* ensure headline wraps and doesn't overflow on small screens */
+            max-width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+            word-break: break-word;
+            font-size: clamp(1.8rem, 6vw, 3rem);
+        }
+        .hero-inner p {
+            font-size: 1.125rem;
+            color: #D1CDE3;
+        }
+        /* allow hero paragraph to use the available width on small screens */
+        .hero-inner p {
+            max-width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* About section */
+        .about {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 40px;
+        }
+        .about .image-wrapper {
+            flex: 1 1 40%;
+            min-width: 280px;
+            max-width: 480px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .about .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .about .text-wrapper {
+            flex: 1 1 50%;
+            min-width: 280px;
+            color: #D1CDE3;
+        }
+        .about .columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .about .column {
+            flex: 1 1 250px;
+        }
+        .about ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .about ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            color: #B8B2CC;
+        }
+        .about ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 6px;
+            height: 6px;
+            background-color: #FF6FA8;
+            border-radius: 50%;
+        }
+        /* Video editing demo */
+        .video-demo {
+            background: radial-gradient(circle at left top, rgba(255,0,64,0.4), transparent 70%);
+        }
+        .video-demo h2 {
+            margin-bottom: 8px;
+        }
+        .video-demo .subtitle {
+            font-size: 0.9rem;
+            color: #FF6FA8;
+            margin-bottom: 30px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .video-demo .disclaimer {
+            font-size: 0.75rem;
+            color: #FF6FA8;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        .video-demo .demo-set {
+            margin-bottom: 50px;
+        }
+        .video-demo .demo-pair {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+        }
+        .video-demo .demo {
+            flex: 1 1 280px;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+        .video-demo .demo img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+        .video-demo .demo .label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.5);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .video-demo .demo.after .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border: 3px solid #FF6FA8;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .video-demo .demo.after .play-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-40%, -50%);
+            width: 0;
+            height: 0;
+            border-top: 9px solid transparent;
+            border-bottom: 9px solid transparent;
+            border-left: 15px solid #FFFFFF;
+        }
+        .video-demo .demo-caption {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #B8B2CC;
+        }
+        /* Video projects grid */
+        .video-projects .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .video-projects .grid .item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+        .video-projects .grid .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .video-projects .grid .item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 0, 102, 0.3);
+            z-index: 1;
+            transition: background 0.3s ease;
+        }
+        .video-projects .grid .item:hover img {
+            transform: scale(1.05);
+        }
+        .video-projects .grid .item:hover::before {
+            background: rgba(255, 102, 0, 0.35);
+        }
+        /* Motion graphics section */
+        .motion {
+            background: radial-gradient(circle at left center, rgba(255,0,64,0.4), transparent 70%);
+            text-align: center;
+        }
+        .motion h2 {
+            margin-bottom: 20px;
+        }
+        /* Style the subtitle within the motion section */
+        .motion p,
+        .motion .subtitle {
+            margin-bottom: 40px;
+            color: #B8B2CC;
+            /* centre the subtitle text explicitly */
+            display: block;
+            text-align: center;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        .motion .play-button {
+            position: relative;
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            border: 3px solid #FF6FA8;
+            border-radius: 50%;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .motion .play-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-40%, -50%);
+            width: 0;
+            height: 0;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-left: 25px solid #FFFFFF;
+        }
+        .motion .play-button:hover {
+            transform: scale(1.05);
+        }
+        /* small utility to guarantee central alignment for specific text blocks */
+        .center-text {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* CTA section */
+        .cta {
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(255,0,64,0.3), transparent 70%);
+        }
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .cta p {
+            margin-bottom: 30px;
+            color: #CFC9E2;
+        }
+        .cta .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 40px;
+            border: 3px solid #FF6FA8;
+            color: #0A0138;
+            background-color: #FF6FA8;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .cta .btn:hover {
+            transform: translateY(-3px);
+            background-color: #FFA2C4;
+        }
+        /* Footer */
+        footer {
+            background: radial-gradient(circle at right, rgba(255, 0, 64, 0.4), transparent 70%);
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 0.9rem;
+            color: #B8B2CC;
+        }
+        footer h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #FFFFFF;
+        }
+        footer .socials {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        footer .socials a {
+            color: #FF6FA8;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        footer .socials a:hover {
+            color: #FFA2C4;
+        }
+        /* Responsive */
+        @media (max-width: 960px) {
+            .hero-inner h1 {
+                font-size: 2.4rem;
+            }
+            .hero-inner p {
+                font-size: 1rem;
+            }
+            .motion .play-button {
+                width: 80px;
+                height: 80px;
+            }
+            .motion .play-button::before {
+                border-top-width: 12px;
+                border-bottom-width: 12px;
+                border-left-width: 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            .hero-inner h1 {
+                font-size: 1.8rem;
+            }
+            /* tighter small-screen rule for very narrow devices removed from here and added as top-level media query */
+            /* reduce hero padding so content remains visible on short screens */
+            .hero {
+                padding: 100px 0 60px;
+            }
+            .hero-inner p {
+                font-size: 0.95rem;
+                max-width: 90%;
+            }
+            .about {
+                flex-direction: column;
+            }
+            .about .image-wrapper, .about .text-wrapper {
+                max-width: 100%;
+            }
+            .cta h2 {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero {
+                padding: 80px 0 40px;
+            }
+            .hero-inner h1 {
+                font-size: 1.6rem;
+                line-height: 1.15;
+            }
+            .hero-inner p {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero section showcasing portfolio -->
+    <section class="hero">
+        <div class="hero-inner container">
+            <h1>Devgrove.Media Portfolio</h1>
+            <p class="center-text">Video Editing&nbsp;&bull;&nbsp;Content Creation&nbsp;&bull;&nbsp;AI&nbsp;Agency</p>
+        </div>
+    </section>
+
+    <!-- About section -->
+    <section>
+        <div class="container about">
+            <div class="image-wrapper">
+                <!-- Portrait area uses an abstract silhouette to represent the team. -->
+                <img src="assets/about.png" alt="Devgrove.Media team portrait">
+            </div>
+            <div class="text-wrapper">
+                <h2>About Devgrove.Media</h2>
+                <p>We are a multidisciplinary creative agency specialising in video editing, content creation and AI‑driven storytelling. With years of professional experience across the audiovisual field, our team harnesses modern tools and techniques to craft bespoke solutions for creators and brands. From dynamic cuts to expressive motion graphics and intelligent automation, we deliver projects that resonate.</p>
+                <div class="columns">
+                    <div class="column">
+                        <h3>Experiences</h3>
+                        <ul>
+                            <li>Collaborated with numerous content creators on YouTube and social platforms.</li>
+                            <li>Produced promotional videos for e‑commerce and marketing campaigns.</li>
+                            <li>Developed motion graphics for products and corporate clients.</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Skills</h3>
+                        <ul>
+                            <li>Expert video editing &amp; post‑production</li>
+                            <li>Motion design &amp; animation</li>
+                            <li>AI‑assisted editing workflows</li>
+                            <li>Storyboarding &amp; creative direction</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Tools</h3>
+                        <ul>
+                            <li>Adobe Premiere Pro &amp; After Effects</li>
+                            <li>DaVinci Resolve</li>
+                            <li>Photoshop &amp; Illustrator</li>
+                            <li>Midjourney &amp; other AI tools</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video editing demonstration section -->
+    <section class="video-demo">
+        <div class="container">
+            <!-- Translate heading from Portuguese to English -->
+            <h2>Video Editing</h2>
+            <p class="subtitle">Editing samples</p>
+            <p class="disclaimer">Disclaimer: all videos shown are demos created for portfolio illustration only and are not intended for commercial use.</p>
+
+            <!-- Demo set 1 -->
+            <div class="demo-set">
+                <div class="demo-pair">
+                    <div class="demo before">
+                        <span class="label">Before</span>
+                        <img src="assets/before1.png" alt="Raw city skyline clip">
+                    </div>
+                    <div class="demo after">
+                        <span class="label">After</span>
+                        <img src="assets/after1.png" alt="Edited city skyline clip">
+                        <div class="play-button"></div>
+                    </div>
+                </div>
+                <p class="demo-caption">Client Project&nbsp;1</p>
+            </div>
+            <!-- Demo set 2 -->
+            <div class="demo-set">
+                <div class="demo-pair">
+                    <div class="demo before">
+                        <span class="label">Before</span>
+                        <img src="assets/before2.png" alt="Raw gaming clip">
+                    </div>
+                    <div class="demo after">
+                        <span class="label">After</span>
+                        <img src="assets/after2.png" alt="Enhanced gaming clip">
+                        <div class="play-button"></div>
+                    </div>
+                </div>
+                <p class="demo-caption">Client Project&nbsp;2</p>
+            </div>
+            <!-- Demo set 3 -->
+            <div class="demo-set">
+                <div class="demo-pair">
+                    <div class="demo before">
+                        <span class="label">Before</span>
+                        <img src="assets/before3.png" alt="Raw vlog clip">
+                    </div>
+                    <div class="demo after">
+                        <span class="label">After</span>
+                        <img src="assets/after3.png" alt="Stylized vlog clip">
+                        <div class="play-button"></div>
+                    </div>
+                </div>
+                <p class="demo-caption">Client Project&nbsp;3</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video projects grid section -->
+    <section class="video-projects">
+        <div class="container">
+            <h2>Video Projects</h2>
+            <div class="grid">
+                <div class="item"><img src="assets/project1.png" alt="Content creation project"></div>
+                <div class="item"><img src="assets/project1.png" alt="Editing timeline project"></div>
+                <div class="item"><img src="assets/project1.png" alt="AI‑driven project"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Motion graphics section -->
+    <section class="motion">
+        <div class="container">
+            <h2>Motion Graphics</h2>
+            <!-- play button links to our motion graphics reel on Canva -->
+            <a href="https://www.canva.com/design/DAGwKh_vndg/8t6czSDLzQKibCNnXjeumA/edit" target="_blank" class="play-button" aria-label="Play motion reel"></a>
+        </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to transform your content?</h2>
+            <p class="center-text">Let’s craft something unforgettable — book your project with us today and we'll help bring your vision to life.</p>
+            <a href="mailto:contact@devgrove.media" class="btn">Book your project</a>
+        </div>
+    </section>
+
+    <!-- Footer / Thank you -->
+    <footer>
+        <h2>Thank You!</h2>
+    <p class="center-text">We appreciate your visit. &copy; 2025 Devgrove.Media. All rights reserved.</p>
+        <div class="socials">
+            <a href="#" aria-label="Instagram">Instagram</a>
+            <a href="#" aria-label="YouTube">YouTube</a>
+            <a href="#" aria-label="Twitter">Twitter</a>
+        </div>
+    </footer>
+    
+</body>
+</html>
